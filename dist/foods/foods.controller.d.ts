@@ -6,7 +6,9 @@ export declare class FoodsController {
     constructor(foodsService: FoodsService);
     create(createFoodDto: CreateFoodDto): Promise<import("./entities/food.entity").Food>;
     findAll(): Promise<import("./entities/food.entity").Food[]>;
-    findOne(id: string): Promise<import("./entities/food.entity").Food | null>;
-    update(id: string, updateFoodDto: UpdateFoodDto): string;
-    remove(id: string): string;
+    findOne(id: number): Promise<import("./entities/food.entity").Food>;
+    update(id: number, updateFoodDto: UpdateFoodDto): Promise<import("./entities/food.entity").Food>;
+    remove(id: number): Promise<{
+        message: string;
+    }>;
 }

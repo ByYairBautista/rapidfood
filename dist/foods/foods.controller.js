@@ -29,13 +29,13 @@ let FoodsController = class FoodsController {
         return this.foodsService.findAll();
     }
     findOne(id) {
-        return this.foodsService.findOne(+id);
+        return this.foodsService.findOne(id);
     }
     update(id, updateFoodDto) {
-        return this.foodsService.update(+id, updateFoodDto);
+        return this.foodsService.update(id, updateFoodDto);
     }
     remove(id) {
-        return this.foodsService.remove(+id);
+        return this.foodsService.remove(id);
     }
 };
 exports.FoodsController = FoodsController;
@@ -47,31 +47,31 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], FoodsController.prototype, "create", null);
 __decorate([
-    (0, common_1.Get)(),
+    (0, common_1.Get)('todas'),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], FoodsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], FoodsController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, update_food_dto_1.UpdateFoodDto]),
+    __metadata("design:paramtypes", [Number, update_food_dto_1.UpdateFoodDto]),
     __metadata("design:returntype", void 0)
 ], FoodsController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], FoodsController.prototype, "remove", null);
 exports.FoodsController = FoodsController = __decorate([

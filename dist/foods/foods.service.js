@@ -27,17 +27,32 @@ let FoodsService = class FoodsService {
         return await this.foodRepository.save(food);
     }
     async findAll() {
-        const foods = await this.foodRepository.find();
-        return foods;
+        return await this.foodRepository.find();
     }
     async findOne(id) {
-        return await this.foodRepository.findOne({ where: { id } });
+        const food = await this.foodRepository.findOneBy({ id });
+        if (!food) {
+            throw new common_1.NotFoundException(`Comida con id ${id} no encontrada`);
+        }
+        return food;
     }
-    update(id, updateFoodDto) {
-        return `This action updates a #${id} food`;
+    async update(id, updateFoodDto) {
+        const food = await this.foodRepository.findOneBy({ id });
+        if (!food) {
+            throw new common_1.NotFoundException(`Comida con id ${id} no encontrada`);
+        }
+        const updatedFood = this.foodRepository.merge(food, updateFoodDto);
+        return await this.foodRepository.save(updatedFood);
     }
-    remove(id) {
-        return `This action removes a #${id} food`;
+    async remove(id) {
+        const food = await this.foodRepository.findOneBy({ id });
+        if (!food) {
+            throw new common_1.NotFoundException(`Comida con id ${id} no encontrada`);
+        }
+        await this.foodRepository.delete(id);
+        return {
+            message: `Comida con id ${id} eliminada correctamente`,
+        };
     }
 };
 exports.FoodsService = FoodsService;

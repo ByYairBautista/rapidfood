@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { FoodsService } from './foods.service';
 import { CreateFoodDto } from './dto/create-food.dto';
@@ -20,23 +21,26 @@ export class FoodsController {
     return this.foodsService.create(createFoodDto);
   }
 
-  @Get()
+  @Get('todas')
   findAll() {
     return this.foodsService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.foodsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.foodsService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateFoodDto: UpdateFoodDto) {
-    return this.foodsService.update(+id, updateFoodDto);
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateFoodDto: UpdateFoodDto,
+  ) {
+    return this.foodsService.update(id, updateFoodDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.foodsService.remove(+id);
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.foodsService.remove(id);
   }
 }
