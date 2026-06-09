@@ -10,11 +10,14 @@ exports.FoodsModule = void 0;
 const common_1 = require("@nestjs/common");
 const foods_service_1 = require("./foods.service");
 const foods_controller_1 = require("./foods.controller");
+const typeorm_1 = require("@nestjs/typeorm");
+const food_entity_1 = require("./entities/food.entity");
 let FoodsModule = class FoodsModule {
 };
 exports.FoodsModule = FoodsModule;
 exports.FoodsModule = FoodsModule = __decorate([
     (0, common_1.Module)({
+        imports: [typeorm_1.TypeOrmModule.forFeature([food_entity_1.Food])],
         controllers: [foods_controller_1.FoodsController],
         providers: [foods_service_1.FoodsService],
     })
